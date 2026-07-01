@@ -1,75 +1,83 @@
 # MailDrip Homepage
 
-A production-quality marketing homepage for **MailDrip** — AI-powered email
-marketing for busy people. Built with plain **HTML, CSS, and vanilla
+A human-focused marketing homepage for **MailDrip** — email marketing you can
+do yourself and get results. Built with plain **HTML, CSS, and vanilla
 JavaScript**. No frameworks, no build step, no dependencies.
 
 ## Run it
 
-Option 1 — just open the file:
-
-```
-open index.html        # macOS
-start index.html       # Windows
-xdg-open index.html    # Linux
-```
-
-Option 2 — serve it locally (nicer for testing):
-
 ```
 cd maildrip-homepage
-python3 -m http.server 8080
-# then visit http://localhost:8080
+python3 -m http.server 8080     # or just open index.html in a browser
 ```
+
+> The Unsplash photos and the Paralucent webfont load from the network, so
+> open the page with an internet connection for the full design. Offline,
+> every photo falls back to a styled placeholder and type falls back to
+> Poppins/Inter/system — the page never breaks.
 
 ## Structure
 
 ```
 maildrip-homepage/
-├── index.html          All 8 sections, semantic markup
+├── index.html          Nav (mega dropdowns) + 8 sections, semantic markup
 ├── css/style.css       Design tokens, layout, components, responsive, motion
-├── js/script.js        Header shadow · mobile nav · FAQ accordion · scroll reveal
+├── js/script.js        Dropdown nav · mobile drawer · FAQ accordion · scroll reveal
 ├── assets/
-│   ├── images/         (product screenshots go here)
-│   ├── icons/          (icons are currently inline SVG in index.html)
-│   └── illustrations/  (the empathy illustration is inline SVG)
+│   └── icons/maildrip-logo.svg   Official logo exported from the MailDrip 2025 Figma
 └── README.md
 ```
 
-## Page sections (in order)
-
-1. **Hero** — headline, dual CTA, floating CSS-built dashboard mockup with AI chip
-2. **Social proof** — trust statement, placeholder logos, avatars, rating
-3. **Empathy** — "built for YOU", write → send → MailDrip handles the rest
-4. **Who it's for** — five audience cards + closing conversion tile
-5. **Core features** — six feature cards (automation, signup pages, analytics, unlimited contacts, Gmail/provider sending, AI)
-6. **How it works** — three-step timeline + CTA
-7. **Final CTA** — bold brand-gradient conversion band
-8. **FAQ** — accessible accordion (aria-expanded, keyboard operable)
-
 ## Design system
 
-Everything is driven by CSS custom properties at the top of `css/style.css`:
+Sourced from the **MailDrip 2025 Figma** (nav + hero frame) and modernized:
 
-- `--primary` `#5227cc` — MailDrip violet (change this one value to retheme)
-- `--accent` `#f5a623` — warm accent (ratings, gradient warmth)
-- Neutrals `--ink-900 … --ink-050` — text and surface scale
-- Type: **Inter** (Google Fonts, with system-font fallback so the page works offline)
-- Radii, shadows, and section rhythm are tokenized as well
+| Token | Value | Use |
+|---|---|---|
+| `--blue` | `#273DF2` | MailDrip blue — logo, links, accents, the hero scribble |
+| `--ink` | `#212121` | Headlines and primary buttons (per Figma) |
+| `--body` | `#545454` | Body copy |
+| `--whisper` | `#8C8C8C` | Microcopy |
+| `--cloud` | `#F4F5FB` | Blue-biased tinted sections |
+
+- **Type:** Paralucent (via cdnfonts) for display/body — falls back to
+  Poppins/Inter. The wordmark and small UI text use Inter, matching the Figma.
+- **Buttons:** rectangular (6px radius), Ink fill / ghost outline, per Figma.
+- Color is spent sparingly: blue appears in the logo, links, one scribble,
+  one conversion tile, and the final CTA glow — everything else stays neutral.
+
+## Navigation (per IA)
+
+- **Product** ▾ — Overview · Features (Email Campaigns, Marketing Automation,
+  Landing Pages, Forms, Audience Segmentation, Analytics, AI Assistant) ·
+  Integrations
+- **Solutions** ▾ — Small Businesses · Ecommerce · Agencies · Coaches ·
+  Creators · Marketing Teams
+- **Resources** ▾ — Blog · Tutorials · Guides · Webinars · Templates ·
+  Documentation · Help Center · API Docs
+- **Pricing** (direct) · Login · Request Demo · **Start Free**
+
+Dropdowns open on hover (desktop) and click/tap, close on Escape and outside
+click, and collapse into an accordion inside the mobile drawer.
+
+## Photography
+
+Human-first photos are hotlinked from **Unsplash** (free to use under the
+Unsplash License). Each `<img>` carries an `onerror` fallback so a blocked or
+removed photo degrades to a branded placeholder instead of a broken image.
+To swap a photo, replace the `photo-…` id in the URL or drop a local file in
+`assets/images/` and point the `src` there.
+
+| Placement | Subject |
+|---|---|
+| Hero | Small-business owner at the counter |
+| Audience cards | Coach, fashion rack, chef plating, writer, consultant |
+| Trust bar | Four customer avatars |
 
 ## Accessibility
 
-- Semantic landmarks (`header/main/section/footer`), one `h1`, ordered headings
-- Skip-to-content link
-- Accordion uses real `<button>`s with `aria-expanded` / `aria-controls`
-- Mobile menu is keyboard operable and closes on `Escape`
-- `prefers-reduced-motion` disables all animation
-- Color contrast meets WCAG AA (violet on white ≈ 7:1)
-
-## Notes
-
-- Customer logos are neutral placeholders — swap with real logos in
-  `assets/images/` when available.
-- The dashboard mockup is pure CSS so it stays crisp at every size; replace
-  with a real product screenshot later if preferred.
-- No fake testimonials or statistics were added, per the brief.
+- Semantic landmarks, one `h1`, ordered headings, skip link
+- Dropdowns and accordion use real `<button>`s with `aria-expanded`/`aria-controls`
+- Keyboard operable throughout; Escape closes menus; focus states visible
+- `prefers-reduced-motion` disables all animation (including the hero scribble)
+- Contrast: Ink on white 16:1 · body 7.4:1 · blue on white 8.2:1
