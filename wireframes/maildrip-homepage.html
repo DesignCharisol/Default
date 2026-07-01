@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MailDrip — Homepage Lo-Fi Wireframe</title>
+<style>
+  /* ---------------------------------------------------------------
+     LO-FI WIREFRAME STYLESHEET
+     Intentionally greyscale + boxy. No brand colour, no imagery,
+     no polished type. This communicates STRUCTURE, HIERARCHY and
+     CONTENT PRIORITY only — it is a blueprint for Figma, not a UI.
+  ----------------------------------------------------------------*/
+  :root{
+    --ink:#222; --sub:#555; --mute:#888; --line:#bbb;
+    --line-dk:#888; --fill:#eee; --fill-2:#f6f6f6; --card:#fff;
+    --note:#f4efd8; --note-line:#c8b96a; --note-ink:#5a4f1e;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:#d9d9d9; color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:15px; line-height:1.45;
+  }
+  .page{max-width:var(--max); margin:0 auto; background:#fff;
+    box-shadow:0 0 0 1px #bbb, 0 8px 40px rgba(0,0,0,.15);}
+
+  /* section chrome */
+  section{border-bottom:2px dashed var(--line); padding:34px 40px; position:relative;}
+  .tag{position:absolute; top:8px; left:8px; font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;
+    letter-spacing:.05em; background:#222; color:#fff; padding:5px 8px; border-radius:3px;}
+  .tag em{font-style:normal; opacity:.6;}
+  h1,h2,h3,h4{margin:0 0 6px; font-weight:700;}
+  .eyebrow{font:600 11px/1 ui-monospace,monospace; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--mute); margin-bottom:10px;}
+  .center{text-align:center;}
+
+  /* placeholders */
+  .ph{background:
+      repeating-linear-gradient(-45deg,transparent,transparent 9px,rgba(0,0,0,.045) 9px,rgba(0,0,0,.045) 10px),
+      var(--fill);
+    border:1px solid var(--line); border-radius:4px; color:var(--mute);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font:500 12px/1.3 ui-monospace,monospace; padding:12px; min-height:52px;}
+  .ph.tall{min-height:230px;}
+  .ph.logo{min-height:44px; background:var(--fill); border-style:dashed;}
+  .ph.avatar{width:44px;height:44px;border-radius:50%;min-height:0;flex:0 0 auto;}
+  .line{height:9px;background:var(--fill);border-radius:5px;margin:7px 0;}
+  .line.w40{width:40%} .line.w55{width:55%} .line.w70{width:70%} .line.w85{width:85%}
+  .lines{margin:10px 0}
+
+  /* text blocks */
+  .h-xl{font-size:34px;line-height:1.12;letter-spacing:-.01em}
+  .h-lg{font-size:24px;line-height:1.2}
+  .lede{color:var(--sub);font-size:16px;max-width:52ch}
+  .muted{color:var(--mute)}
+  .small{font-size:13px}
+
+  /* buttons */
+  .btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:16px 0}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;border-radius:6px;
+    font-weight:600;font-size:14px;border:1.5px solid var(--ink);}
+  .btn.primary{background:var(--ink);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .btn.link{border:none;padding:11px 0;text-decoration:underline}
+
+  /* layout helpers */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+  .card{border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--card)}
+  .card .icon{width:34px;height:34px;border-radius:7px;background:var(--fill);
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-size:15px;margin-bottom:10px;color:var(--mute)}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:20px;
+    padding:5px 12px;font-size:13px;margin:3px 4px 3px 0;color:var(--sub);background:var(--fill-2)}
+
+  /* annotation notes (design rationale) */
+  .note{background:var(--note);border-left:4px solid var(--note-line);color:var(--note-ink);
+    padding:12px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.5;margin-top:18px}
+  .note b{color:#3f3712}
+  .note .k{font:600 10px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;
+    display:inline-block;margin-right:6px;opacity:.7}
+  .note ul{margin:6px 0 0;padding-left:18px}
+  .note li{margin:2px 0}
+
+  /* top nav */
+  header.nav{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line-dk);
+    padding:0 40px;}
+  .navbar{display:flex;align-items:center;gap:22px;height:64px;max-width:var(--max);margin:0 auto}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:18px;display:flex;align-items:center;gap:8px}
+  .brand .mk{width:26px;height:26px;border:1.5px solid var(--ink);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;font-size:12px}
+  nav.links{display:flex;gap:18px;align-items:center}
+  nav.links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;
+    display:flex;align-items:center;gap:4px}
+  nav.links a .car{font-size:9px;color:var(--mute)}
+  .nav-right{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+  /* mega-menu spec block */
+  .mega{border:1px dashed var(--line-dk);border-radius:8px;padding:0;margin-top:16px;overflow:hidden}
+  .mega .mh{background:var(--fill);padding:8px 14px;font:600 12px/1 ui-monospace,monospace;
+    letter-spacing:.05em;border-bottom:1px dashed var(--line)}
+  .mega .mb{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .mega .col{padding:14px 16px;border-right:1px dashed var(--line)}
+  .mega .col:last-child{border-right:none}
+  .mega .col h5{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+  .mega .col a{display:block;color:var(--sub);text-decoration:none;font-size:13px;padding:3px 0}
+
+  .foot{padding:26px 40px;background:#f0f0f0;color:var(--mute);font-size:12px;text-align:center}
+  .flow{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .arrow{font-size:22px;color:var(--mute)}
+  .stat{text-align:center}
+  .stat .n{font-size:30px;font-weight:800}
+  .stat .l{font-size:12px;color:var(--mute)}
+
+  @media(max-width:780px){
+    section{padding:30px 20px}
+    .split,.g2,.g3,.g4{grid-template-columns:1fr}
+    .mega .mb{grid-template-columns:1fr}
+    nav.links{display:none}
+    .h-xl{font-size:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ TOP NAV ============================ -->
+<header class="nav">
+  <div class="navbar">
+    <div class="brand"><span class="mk">✉</span> MailDrip</div>
+    <nav class="links">
+      <a href="#">Product <span class="car">▾</span></a>
+      <a href="#">Solutions <span class="car">▾</span></a>
+      <a href="#">Resources <span class="car">▾</span></a>
+      <a href="#">Pricing</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#" class="btn link" style="font-size:14px">Login</a>
+      <a href="#" class="btn ghost">Request Demo</a>
+      <a href="#" class="btn primary">Start Free</a>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- NAV SPEC / MEGA MENUS (documented, not live) -->
+  <section id="nav-spec" style="background:var(--fill-2)">
+    <span class="tag">NAV <em>· spec</em></span>
+    <div class="eyebrow">Global navigation — mega-menu contents</div>
+    <h3 class="h-lg">Sticky top bar · logo left · utility CTAs right</h3>
+    <p class="lede small">Persistent primary CTA (<b>Start Free</b>) travels with the user on scroll. Three menus use hover/click mega-panels; Pricing is a direct link (high-intent, no menu).</p>
+
+    <div class="grid g3" style="margin-top:8px">
+      <div class="mega">
+        <div class="mh">▾ PRODUCT</div>
+        <div class="mb" style="grid-template-columns:1fr">
+          <div class="col" style="border:none">
+            <h5>Overview</h5>
+            <h5 style="margin-top:12px">Features</h5>
+            <a>Email Campaigns</a><a>Marketing Automation</a><a>Landing Pages</a>
+            <a>Forms</a><a>Audience Segmentation</a><a>Analytics</a><a>AI Assistant</a>
+            <h5 style="margin-top:12px">Integrations</h5>
+          </div>
+        </div>
+      </div>
+      <div class="mega">
+        <div class="mh">▾ SOLUTIONS</div>
+        <div class="mb" style="grid-template-columns:1fr">
+          <div class="col" style="border:none">
+            <h5>By audience</h5>
+            <a>Small Businesses</a><a>Ecommerce</a><a>Agencies</a>
+            <a>Coaches</a><a>Creators</a><a>Marketing Teams</a>
+          </div>
+        </div>
+      </div>
+      <div class="mega">
+        <div class="mh">▾ RESOURCES</div>
+        <div class="mb" style="grid-template-columns:1fr 1fr">
+          <div class="col">
+            <h5>Learn</h5>
+            <a>Blog</a><a>Tutorials</a><a>Guides</a><a>Webinars</a><a>Templates</a>
+          </div>
+          <div class="col">
+            <h5>Build &amp; support</h5>
+            <a>Documentation</a><a>Help Center</a><a>API Docs</a><a>Product Updates</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Two-tier CTA hierarchy.</b> “Start Free” (filled) is the conversion goal; “Request Demo” (outline) captures higher-touch / team buyers without competing visually. Grouping Resources into <em>Learn</em> vs <em>Build &amp; support</em> reduces a 9-item wall into two scannable columns — lowering cognitive load and aiding feature discovery.
+    </div>
+  </section>
+
+  <!-- ==================== 1 · HERO ==================== -->
+  <section id="hero">
+    <span class="tag">01 <em>· Hero</em></span>
+    <div class="split" style="margin-top:14px">
+      <div>
+        <div class="eyebrow">AI-assisted email marketing</div>
+        <h1 class="h-xl">Grow your business with email marketing that runs itself</h1>
+        <p class="lede">Capture leads, launch campaigns, and let AI write, send, and optimize — so you get more customers with less effort. Built for growing businesses, not just senders.</p>
+        <div class="btns">
+          <a class="btn primary">Start Free →</a>
+          <a class="btn ghost">Request Demo</a>
+        </div>
+        <p class="small muted">✓ No credit card required &nbsp;·&nbsp; ✓ Unlimited contacts &nbsp;·&nbsp; ✓ Set up in minutes</p>
+        <div class="btns" style="margin-top:14px">
+          <span class="small">★★★★★</span>
+          <span class="small muted">4.8/5 · Loved by 10,000+ marketers</span>
+        </div>
+      </div>
+      <div>
+        <div class="ph tall">PRODUCT MOCKUP PLACEHOLDER<br/>(dashboard / campaign builder)</div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Answer “what / who / why-different” above the fold.</b> Outcome-led headline (grow the business) beats feature-led (“send emails”). Dual CTA serves both self-serve and sales-led paths. Risk-reversal microcopy + rating sit immediately under the CTA where hesitation peaks — a proven conversion lift point.
+    </div>
+  </section>
+
+  <!-- ==================== 2 · TRUSTED BY ==================== -->
+  <section id="trusted" class="center" style="background:var(--fill-2)">
+    <span class="tag">02 <em>· Trusted By</em></span>
+    <p class="small muted" style="margin-bottom:16px">Trusted by 10,000+ growing businesses and marketing teams</p>
+    <div class="grid g3" style="gap:14px;grid-template-columns:repeat(6,1fr)">
+      <div class="ph logo">LOGO</div><div class="ph logo">LOGO</div><div class="ph logo">LOGO</div>
+      <div class="ph logo">LOGO</div><div class="ph logo">LOGO</div><div class="ph logo">LOGO</div>
+    </div>
+    <div class="note" style="text-align:left">
+      <span class="k">Why</span><b>Borrowed credibility, early.</b> A quiet logo bar right after the hero reassures skeptical visitors before you ask them to invest attention in features. Kept greyscale and single-row to avoid stealing focus from the hero CTA.
+    </div>
+  </section>
+
+  <!-- ==================== 3 · WHY MAILDRIP ==================== -->
+  <section id="why">
+    <span class="tag">03 <em>· Why MailDrip</em></span>
+    <div class="center">
+      <div class="eyebrow">Why MailDrip</div>
+      <h2 class="h-lg">More than email — a system for growing revenue</h2>
+      <p class="lede center" style="margin:0 auto">Outcomes first. Here’s what MailDrip actually does for your business.</p>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><div class="icon">◇</div><h4>Grow your audience</h4><p class="small muted">Turn visitors into subscribers with forms &amp; landing pages that convert.</p></div>
+      <div class="card"><div class="icon">◇</div><h4>Convert into customers</h4><p class="small muted">Move subscribers down the funnel with targeted campaigns.</p></div>
+      <div class="card"><div class="icon">◇</div><h4>Automate the busywork</h4><p class="small muted">Set up drips and automations once — they run 24/7.</p></div>
+      <div class="card"><div class="icon">◇</div><h4>Improve performance</h4><p class="small muted">Analytics + AI recommendations that tell you what to do next.</p></div>
+      <div class="card"><div class="icon">◇</div><h4>Save time with AI</h4><p class="small muted">Draft emails, pages, and campaigns in seconds, not hours.</p></div>
+      <div class="card" style="border-style:dashed;display:flex;align-items:center;justify-content:center"><span class="small muted">+ optional 6th benefit</span></div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Value before mechanics.</b> Visitors buy outcomes, not features. This section reframes the whole product around results (grow, convert, automate, improve, save time) so the feature detail that follows lands with context. Benefit cards are scannable in one pass.
+    </div>
+  </section>
+
+  <!-- ==================== 4 · CORE FEATURES ==================== -->
+  <section id="features" style="background:var(--fill-2)">
+    <span class="tag">04 <em>· Core Platform Features</em></span>
+    <div class="center">
+      <div class="eyebrow">The platform</div>
+      <h2 class="h-lg">Everything you need, grouped the way you work</h2>
+      <p class="lede center" style="margin:0 auto">Four capability groups instead of one long feature list.</p>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <h4>🌱 Grow Your Audience</h4>
+        <p class="small muted">Capture and convert visitors before they leave.</p>
+        <span class="chip">Forms</span><span class="chip">Landing Pages</span>
+        <div class="ph" style="margin-top:12px;min-height:120px">preview: form + landing page builder</div>
+      </div>
+      <div class="card">
+        <h4>💬 Engage Your Audience</h4>
+        <p class="small muted">Send the right message to the right people.</p>
+        <span class="chip">Email Campaigns</span><span class="chip">Segmentation</span>
+        <div class="ph" style="margin-top:12px;min-height:120px">preview: campaign + segment view</div>
+      </div>
+      <div class="card">
+        <h4>⚙️ Automate Your Marketing</h4>
+        <p class="small muted">Build once; let it work while you sleep.</p>
+        <span class="chip">Drip Campaigns</span><span class="chip">Marketing Automation</span>
+        <div class="ph" style="margin-top:12px;min-height:120px">preview: automation flow canvas</div>
+      </div>
+      <div class="card">
+        <h4>📈 Improve Performance</h4>
+        <p class="small muted">Know what’s working and what to fix.</p>
+        <span class="chip">Analytics</span><span class="chip">AI Recommendations</span><span class="chip">List Intelligence</span>
+        <div class="ph" style="margin-top:12px;min-height:120px">preview: analytics dashboard</div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Progressive disclosure via grouping.</b> Chunking ~9 features into 4 job-based groups (Grow → Engage → Automate → Improve) mirrors the customer lifecycle, cuts cognitive load, and lets visitors self-select the capability they care about. Each group deep-links to its full feature page for SEO + discovery.
+    </div>
+  </section>
+
+  <!-- ==================== 5 · AI THROUGHOUT ==================== -->
+  <section id="ai">
+    <span class="tag">05 <em>· AI Throughout</em></span>
+    <div class="split">
+      <div>
+        <div class="eyebrow">AI, everywhere you work</div>
+        <h2 class="h-lg">AI isn’t a separate tool — it’s built into every step</h2>
+        <p class="lede">MailDrip’s AI works inside campaigns, pages, and analytics to save you time and lift results — no prompts to master.</p>
+        <div class="lines" style="margin-top:14px">
+          <div class="card" style="margin-bottom:10px"><b>✍️ AI Email Writing</b> <span class="small muted">— subject lines &amp; body in your voice</span></div>
+          <div class="card" style="margin-bottom:10px"><b>🚀 AI Campaign Generation</b> <span class="small muted">— full campaigns from a goal</span></div>
+          <div class="card" style="margin-bottom:10px"><b>🖼️ AI Landing Page Assistance</b> <span class="small muted">— copy + layout suggestions</span></div>
+          <div class="card" style="margin-bottom:10px"><b>📬 AI Deliverability Insights</b> <span class="small muted">— land in the inbox, not spam</span></div>
+          <div class="card"><b>🎯 AI Campaign Optimization</b> <span class="small muted">— send-time &amp; content tuning</span></div>
+        </div>
+      </div>
+      <div><div class="ph tall">AI-IN-CONTEXT MOCKUP<br/>(assistant panel inside editor)</div></div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>AI as a capability, not a bolt-on.</b> Positioning AI inside existing workflows (writing, generation, deliverability, optimization) signals depth over hype and differentiates from “AI feature” competitors. Benefit framing (“save time / lift results”) keeps the focus off the technology.
+    </div>
+  </section>
+
+  <!-- ==================== 6 · WHY CHOOSE ==================== -->
+  <section id="differentiators" style="background:var(--fill-2)">
+    <span class="tag">06 <em>· Why Choose MailDrip</em></span>
+    <div class="center">
+      <div class="eyebrow">Differentiators</div>
+      <h2 class="h-lg">Why teams switch to MailDrip</h2>
+    </div>
+    <div class="grid g4" style="margin-top:22px">
+      <div class="card"><div class="icon">💳</div><h4 class="small">Flexible Pricing</h4><p class="small muted">Pay-as-you-go or subscribe.</p></div>
+      <div class="card"><div class="icon">∞</div><h4 class="small">Unlimited Contacts</h4><p class="small muted">Never pay for list size.</p></div>
+      <div class="card"><div class="icon">✉</div><h4 class="small">Gmail + SMTP + Providers</h4><p class="small muted">Send from any source.</p></div>
+      <div class="card"><div class="icon">🧠</div><h4 class="small">List Intelligence</h4><p class="small muted">Clean, healthy lists.</p></div>
+      <div class="card"><div class="icon">🤖</div><h4 class="small">AI Assistance</h4><p class="small muted">Help at every step.</p></div>
+      <div class="card"><div class="icon">🎓</div><h4 class="small">Beginner Friendly</h4><p class="small muted">Launch on day one.</p></div>
+      <div class="card"><div class="icon">📶</div><h4 class="small">Built to Scale</h4><p class="small muted">From solo to enterprise.</p></div>
+      <div class="card"><div class="icon">✓</div><h4 class="small">No Credit Card</h4><p class="small muted">Start risk-free.</p></div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Objection-handling grid.</b> Each icon card pre-empts a common buying doubt (cost, list limits, deliverability, learning curve, lock-in). A 4×2 grid is scannable in seconds and sets up the pricing + final CTA sections.
+    </div>
+  </section>
+
+  <!-- ==================== 7 · HOW IT WORKS ==================== -->
+  <section id="how">
+    <span class="tag">07 <em>· How It Works</em></span>
+    <div class="center">
+      <div class="eyebrow">Get going in 3 steps</div>
+      <h2 class="h-lg">From zero to growing in three steps</h2>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card center"><div class="icon" style="margin:0 auto 10px">1</div><h4>Capture Leads</h4><p class="small muted">Build forms &amp; landing pages that turn visitors into subscribers.</p><div class="ph" style="margin-top:12px;min-height:90px">step 1 visual</div></div>
+      <div class="card center"><div class="icon" style="margin:0 auto 10px">2</div><h4>Engage Automatically</h4><p class="small muted">Create campaigns and automations that nurture on autopilot.</p><div class="ph" style="margin-top:12px;min-height:90px">step 2 visual</div></div>
+      <div class="card center"><div class="icon" style="margin:0 auto 10px">3</div><h4>Grow Your Business</h4><p class="small muted">Track performance and improve results with AI.</p><div class="ph" style="margin-top:12px;min-height:90px">step 3 visual</div></div>
+    </div>
+    <div class="flow"><span class="chip">Capture</span><span class="arrow">→</span><span class="chip">Engage</span><span class="arrow">→</span><span class="chip">Grow</span></div>
+    <div class="note">
+      <span class="k">Why</span><b>Reduce perceived effort.</b> A simple 1-2-3 model tells hesitant visitors “this is easy and fast to value.” Mapping steps to the earlier feature groups reinforces the mental model and makes the product feel coherent rather than a pile of tools.
+    </div>
+  </section>
+
+  <!-- ==================== 8 · WHO IT'S FOR ==================== -->
+  <section id="audience" style="background:var(--fill-2)">
+    <span class="tag">08 <em>· Who It’s For</em></span>
+    <div class="center">
+      <div class="eyebrow">Built for your world</div>
+      <h2 class="h-lg">Made for the way you grow</h2>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><div class="icon">🏪</div><h4>Small Businesses</h4><p class="small muted">Win repeat customers without a marketing team.</p></div>
+      <div class="card"><div class="icon">🛒</div><h4>Ecommerce Brands</h4><p class="small muted">Recover carts and drive repeat orders automatically.</p></div>
+      <div class="card"><div class="icon">🎯</div><h4>Coaches</h4><p class="small muted">Nurture leads and fill your programs on autopilot.</p></div>
+      <div class="card"><div class="icon">🏢</div><h4>Agencies</h4><p class="small muted">Manage many clients from one flexible platform.</p></div>
+      <div class="card"><div class="icon">🎨</div><h4>Creators</h4><p class="small muted">Grow and monetize your audience with ease.</p></div>
+      <div class="card"><div class="icon">👥</div><h4>Marketing Teams</h4><p class="small muted">Collaborate, automate, and scale campaigns.</p></div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Self-identification → relevance.</b> Audience cards let each visitor find themselves (“that’s me”), which lifts perceived fit and conversion. Each card links to its Solutions page — strong for segment-specific SEO landing intent.
+    </div>
+  </section>
+
+  <!-- ==================== 9 · SOCIAL PROOF ==================== -->
+  <section id="proof">
+    <span class="tag">09 <em>· Social Proof</em></span>
+    <div class="center">
+      <div class="eyebrow">Proof it works</div>
+      <h2 class="h-lg">Marketers get real results with MailDrip</h2>
+    </div>
+    <div class="grid g4" style="margin-top:20px">
+      <div class="stat"><div class="n">10k+</div><div class="l">active businesses</div></div>
+      <div class="stat"><div class="n">500M+</div><div class="l">emails sent / mo</div></div>
+      <div class="stat"><div class="n">32%</div><div class="l">avg. open-rate lift</div></div>
+      <div class="stat"><div class="n">4.8★</div><div class="l">avg. rating</div></div>
+    </div>
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><p class="small">“Quote placeholder — a specific, outcome-driven testimonial about time saved or revenue gained.”</p><div class="btns" style="margin:12px 0 0"><div class="ph avatar"></div><div><div class="line w70" style="margin:2px 0"></div><div class="line w40" style="margin:2px 0"></div></div></div></div>
+      <div class="card"><p class="small">“Quote placeholder — testimonial from a different audience segment (e.g. ecommerce).”</p><div class="btns" style="margin:12px 0 0"><div class="ph avatar"></div><div><div class="line w70" style="margin:2px 0"></div><div class="line w40" style="margin:2px 0"></div></div></div></div>
+      <div class="card"><p class="small">“Quote placeholder — testimonial highlighting AI or deliverability.”</p><div class="btns" style="margin:12px 0 0"><div class="ph avatar"></div><div><div class="line w70" style="margin:2px 0"></div><div class="line w40" style="margin:2px 0"></div></div></div></div>
+    </div>
+    <div class="center" style="margin-top:18px"><div class="grid" style="grid-template-columns:repeat(5,1fr);gap:12px"><div class="ph logo">LOGO</div><div class="ph logo">LOGO</div><div class="ph logo">LOGO</div><div class="ph logo">LOGO</div><div class="ph logo">LOGO</div></div></div>
+    <div class="note">
+      <span class="k">Why</span><b>Peak-credibility before the ask.</b> Hard metrics (volume, users, rating) + human testimonials + logos stack quantitative and qualitative proof right before pricing. Diverse quotes across segments reinforce Section 8’s “this is for me.”
+    </div>
+  </section>
+
+  <!-- ==================== 10 · PRICING PREVIEW ==================== -->
+  <section id="pricing" style="background:var(--fill-2)">
+    <span class="tag">10 <em>· Pricing Preview</em></span>
+    <div class="center">
+      <div class="eyebrow">Pricing</div>
+      <h2 class="h-lg">Simple pricing that grows with you</h2>
+      <p class="lede center" style="margin:0 auto">Only pay for what you use. Unlimited contacts, always.</p>
+    </div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card"><h4>Pay As You Go</h4><p class="small muted">Buy credits, send when you need to. Perfect for occasional senders.</p><div class="line w55"></div><div class="line w40"></div><a class="btn ghost" style="margin-top:12px">See PAYG rates</a></div>
+      <div class="card" style="border-color:var(--ink);border-width:2px"><h4>Subscription Plans</h4><p class="small muted">Predictable monthly pricing for regular senders. Unlimited contacts.</p><div class="line w55"></div><div class="line w40"></div><a class="btn primary" style="margin-top:12px">See plans</a></div>
+    </div>
+    <div class="center"><div class="flow" style="margin-top:16px"><span class="chip">✓ Unlimited Contacts</span><span class="chip">✓ No Hidden Fees</span><span class="chip">✓ No Credit Card</span></div>
+      <div class="btns" style="justify-content:center;margin-top:14px"><a class="btn primary">View full pricing →</a></div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Preview, don’t overwhelm.</b> Two clear models + trust chips answer “can I afford this?” without dumping a full pricing table on the homepage. The single strong CTA routes serious buyers to the dedicated pricing page where comparison belongs.
+    </div>
+  </section>
+
+  <!-- ==================== 11 · RESOURCES ==================== -->
+  <section id="resources">
+    <span class="tag">11 <em>· Resource Preview</em></span>
+    <div class="center">
+      <div class="eyebrow">Learn &amp; grow</div>
+      <h2 class="h-lg">Resources to help you win at email</h2>
+    </div>
+    <div class="grid g4" style="margin-top:22px">
+      <div class="card"><div class="ph" style="min-height:90px">BLOG</div><h4 class="small" style="margin-top:10px">Blog</h4><p class="small muted">Strategies &amp; playbooks.</p></div>
+      <div class="card"><div class="ph" style="min-height:90px">TUTORIAL</div><h4 class="small" style="margin-top:10px">Tutorials</h4><p class="small muted">Step-by-step how-tos.</p></div>
+      <div class="card"><div class="ph" style="min-height:90px">WEBINAR</div><h4 class="small" style="margin-top:10px">Webinars</h4><p class="small muted">Live &amp; on-demand sessions.</p></div>
+      <div class="card"><div class="ph" style="min-height:90px">GUIDE</div><h4 class="small" style="margin-top:10px">Guides</h4><p class="small muted">Deep-dive resources.</p></div>
+    </div>
+    <div class="note">
+      <span class="k">Why</span><b>Education = trust + SEO.</b> Showing MailDrip helps beyond the product builds authority and captures organic/top-of-funnel search traffic. Also gives not-ready-to-buy visitors a low-commitment next step instead of a dead end.
+    </div>
+  </section>
+
+  <!-- ==================== 12 · FINAL CTA ==================== -->
+  <section id="final" class="center" style="background:var(--ink);color:#fff;border-bottom:none">
+    <span class="tag" style="background:#fff;color:#222">12 <em>· Final CTA</em></span>
+    <h2 class="h-xl" style="max-width:20ch;margin:6px auto 10px">AI-powered marketing, made simple</h2>
+    <p class="lede center" style="color:#ddd;margin:0 auto">Start in minutes. Built for growing businesses. No credit card required.</p>
+    <div class="btns" style="justify-content:center;margin-top:20px">
+      <a class="btn ghost" style="background:#fff;color:#222;border-color:#fff">Start Free →</a>
+      <a class="btn" style="color:#fff;border-color:#fff;background:transparent">Request Demo</a>
+    </div>
+    <p class="small" style="color:#bbb;margin-top:14px">✓ No credit card &nbsp;·&nbsp; ✓ Unlimited contacts &nbsp;·&nbsp; ✓ Cancel anytime</p>
+  </section>
+
+  <div class="foot">
+    FOOTER (out of scope for lo-fi) — columns: Product · Solutions · Resources · Company · Legal &nbsp;|&nbsp; newsletter signup · social · status
+  </div>
+</div>
+
+<div style="max-width:var(--max);margin:20px auto 60px;padding:0 40px;color:#555;font-size:12px;text-align:center">
+  MailDrip Homepage — Low-Fidelity Wireframe · greyscale &amp; structural only · see <code>maildrip-homepage-wireframe.md</code> for the full annotated spec.
+</div>
+
+</body>
+</html>
